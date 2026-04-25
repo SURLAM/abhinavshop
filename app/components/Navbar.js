@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBag, Search, Menu, X, Heart } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 
 export default function Navbar() {
@@ -18,38 +18,38 @@ export default function Navbar() {
     { name: "HOME", href: "/" },
     { name: "PRODUCT", href: "/ourproduct" },
     { name: "ABOUT US", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "CONTACT", href: "/contact" },
   ];
 
   return (
     <nav className={`fixed top-0 w-full z-[100] transition-all duration-1000 ease-in-out ${
       isScrolled 
-        ? "py-5 bg-black/80 backdrop-blur-xl border-b border-white/5" 
+        ? "py-5 bg-black/90 backdrop-blur-xl border-b border-white/[0.05]" 
         : "py-10 bg-transparent"
     }`}>
       <div className="max-w-7xl mx-auto px-8 md:px-12 flex items-center justify-between">
         
-        {/* LEFT: BRAND IDENTITY */}
-        <Link href="/" className="flex flex-col group">
+        {/* LEFT: LOGO */}
+        <Link href="/" className="flex flex-col group z-[110]">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             className="flex items-baseline"
           >
             <h1 className="font-serif text-xl md:text-2xl tracking-[0.2em] text-white uppercase transition-colors duration-500 group-hover:text-luxury-gold">
-              Abhinav<span className="text-luxury-gold italic">SHOP</span>
+              Abhinav<span className="text-luxury-gold font-bold ml-1">SHOP</span>
             </h1>
           </motion.div>
-          <span className="text-[7px] tracking-[0.6em] uppercase text-luxury-gold/60 mt-1 font-medium transition-all duration-700 group-hover:tracking-[0.8em]">
+          <span className="text-[7px] tracking-[0.6em] uppercase text-luxury-gold/60 mt-1 font-bold transition-all duration-700 group-hover:tracking-[0.8em]">
             Bespoke Wellness
           </span>
         </Link>
 
-        {/* RIGHT: NAVIGATION & UTILS */}
-        <div className="flex items-center gap-12">
+        {/* RIGHT: NAVIGATION */}
+        <div className="flex items-center">
           
-          {/* Desktop Menu Items */}
-          <div className="hidden lg:flex gap-10 text-[9px] tracking-[0.4em] uppercase font-bold">
+          {/* Desktop Links */}
+          <div className="hidden lg:flex gap-12 text-[9px] tracking-[0.4em] uppercase font-bold">
             {menuItems.map((item) => (
               <Link 
                 key={item.name} 
@@ -62,40 +62,46 @@ export default function Navbar() {
             ))}
           </div>
 
-          
+          {/* MOBILE TOGGLE - Only visible on small screens */}
+          <button 
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden text-white z-[110] p-2 transition-transform active:scale-90"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X size={28} strokeWidth={1} /> : <Menu size={28} strokeWidth={1} />}
+          </button>
         </div>
       </div>
 
-      {/* MOBILE OVERLAY: FULL SCREEN MINIMALISM */}
+      {/* MOBILE OVERLAY */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 w-full h-screen bg-black z-[-1] flex flex-col items-center justify-center space-y-12 lg:hidden"
+            transition={{ duration: 0.5 }}
+            className="fixed inset-0 w-full h-screen bg-black z-[105] flex flex-col items-center justify-center space-y-12 lg:hidden"
           >
+            {/* Minimalist Background Detail */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-luxury-gold/5 blur-[120px] rounded-full pointer-events-none" />
+            
             {menuItems.map((item, i) => (
               <motion.div
                 key={item.name}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: 0.1 * i, ease: [0.19, 1, 0.22, 1] }}
               >
                 <Link 
                   href={item.href} 
                   onClick={() => setMobileOpen(false)}
-                  className="font-serif text-5xl text-white font-light italic hover:text-luxury-gold transition-all"
+                  className="text-[12px] tracking-[0.7em] text-white/60 uppercase font-bold hover:text-white transition-all duration-500"
                 >
                   {item.name}
                 </Link>
               </motion.div>
             ))}
-            
-            <div className="pt-10 flex gap-8 text-white/30">
-               <Search size={20} />
-               <Heart size={20} />
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
